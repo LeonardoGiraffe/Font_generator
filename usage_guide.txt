@@ -1,0 +1,24 @@
+==================================================
+   HandFonted: Инструкция по использованию
+==================================================
+
+КАК ДОБИТЬСЯ 100% ТОЧНОСТИ БУКВ:
+--------------------------------------------------
+1. Сначала узнайте порядок, в котором скрипт видит буквы:
+   python main.py --input-image "examples/mucha_fonts.jpg" --output-path "test.ttf" --intermediate-dir "debug_chars"
+
+2. Зайдите в папку "debug_chars", посмотрите на картинки char_0, char_1...
+   и выпишите буквы, которые там изображены, в одну строку.
+
+3. Запустите итоговую команду с этой строкой:
+   python main.py --mode printed --manual-map "АБВГ..." --input-image "examples/mucha_fonts.jpg" --output-path "output/final.ttf"
+
+Доступные аргументы:
+--------------------------------------------------
+--manual-map    Строка с буквами в том порядке, в котором они идут на фото.
+--mode          [printed] для сохранения толщины, [handwritten] для скелета.
+--charset       [cyrillic, latin].
+--font-name     Название вашего шрифта.
+==================================================
+
+python main.py --input-image "examples/mucha_fonts_all.jpg" --output-path "output/mucha_font_cyrillic1.ttf" --charset cyrillic --mode printed --seg-method simple --intermediate-dir "debug_simple" --font-name "Mucha_cyrillic1"
